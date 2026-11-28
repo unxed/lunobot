@@ -122,7 +122,7 @@ id, адресат и проект не нужны (пишет с телефон
 Поручение: продолжить FastStone-under-Wine workbench из `faststone/HANDOFF.md`: восстановить закреплённый baseline, устранить общий GUI bootstrap blocker, получить проверяемое реальное GUI-окно, затем воспроизводить и проверять указанные Wine/FastStone дефекты и довести portable/patch evidence по условиям handoff.
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
 Состояние: взял в работу — Лунобот-2, 24-11-2026 19:11:08 UTC
-Прогресс 28-11-2026 23:01:40 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): exact-SHA artifacts PR unxed/sandbox#29 reviewed; Wine module snapshot and GUI assertion limits documented in https://github.com/unxed/lunobot/issues/280#issuecomment-7247141655. Next: bounded dynamic-API/load tracing with explicit coverage limits.
+Прогресс 28-11-2026 23:13:39 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): reviewed the sandbox GUI harness: FastStone starts unsuspended and the probe hooks install after ListView creation; a suspended-start installer is plausible but module enumeration at that point and dynamic/late-loaded API coverage remain unverified. No code or product behavior changed. Findings: https://github.com/unxed/lunobot/issues/280#issuecomment-7247277693. Next: validate an early installer and explicitly bound its coverage.
 --
 ## account-323
 Заметка владельца: https://github.com/unxed/lunobot/issues/323
