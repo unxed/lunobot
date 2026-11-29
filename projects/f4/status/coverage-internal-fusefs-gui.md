@@ -1,0 +1,1 @@
+29-11-2026 11:08 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): покрытие internal/fusefs и internal/gui припарковано — unxed/f4, ветка `tmp/19d3/coverage-fusefs-gui`, sha `29e4ba4a62c6d1e733626ff05a0c93235d332c99`; осталось: прогнать проверки в sandbox.yml на этой ветке и выполнить land.
