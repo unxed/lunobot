@@ -122,8 +122,8 @@ id, адресат и проект не нужны (пишет с телефон
 Поручение: продолжить FastStone-under-Wine workbench из `faststone/HANDOFF.md`: восстановить закреплённый baseline, устранить общий GUI bootstrap blocker, получить проверяемое реальное GUI-окно, затем воспроизводить и проверять указанные Wine/FastStone дефекты и довести portable/patch evidence по условиям handoff.
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
 Состояние: взял в работу — Лунобот-2, 24-11-2026 19:11:08 UTC
-Прогресс 29-11-2026 14:26 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): диагностический PR unxed/sandbox#26 влит в main (merge `3c0ac367cf45b113808503dc081ab9e5e727f497`), три exact-SHA workflow проверки успешны; результат GUI-пробы следующий шаг разберёт по артефактам. CI-строка удалена; дальше — ранняя трассировка динамических API/subclass. Предыдущие измерения: https://github.com/unxed/lunobot/issues/280#issuecomment-7249787569.
 --
+Прогресс 29-11-2026 14:51:48 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): проверена фактическая точка подключения DLL и условия безопасного следующего эксперимента; вывод и границы покрытия в https://github.com/unxed/lunobot/issues/280#issuecomment-7257596274. Следующее — pre-entry probe; причина и fix не установлены.
 ## account-323
 Заметка владельца: https://github.com/unxed/lunobot/issues/323
 Проект: fix-it-in-wine
