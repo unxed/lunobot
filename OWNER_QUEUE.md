@@ -122,7 +122,7 @@ id, адресат и проект не нужны (пишет с телефон
 Поручение: продолжить FastStone-under-Wine workbench из `faststone/HANDOFF.md`: восстановить закреплённый baseline, устранить общий GUI bootstrap blocker, получить проверяемое реальное GUI-окно, затем воспроизводить и проверять указанные Wine/FastStone дефекты и довести portable/patch evidence по условиям handoff.
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
 Состояние: взял в работу — Лунобот-2, 24-11-2026 19:11:08 UTC
-Прогресс 28-11-2026 23:21:08 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): reviewed the sandbox harness and recorded limitations in https://github.com/unxed/lunobot/issues/280#issuecomment-7247277693. Refreshed the abandoned diagnostic PR unxed/sandbox#26 against main; merge commit `78794a6b943f52a386c99ed4be387830573b2022` is pushed and exact-SHA Wine/native/bootstrap runs are executing; no results claimed. Next: review exact-SHA evidence and finish safely.
+Прогресс 29-11-2026 00:45:57 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): проверен exact-SHA артефакт unxed/sandbox#26 на `78794a6b943f52a386c99ed4be387830573b2022`; GUI assertions красные во всех 6 сценариях, хотя workflow зелёный. Наблюдения и следующий диагностический шаг записаны в https://github.com/unxed/lunobot/issues/280#issuecomment-7248331671; причина и исправление не заявлены.
 --
 ## account-323
 Заметка владельца: https://github.com/unxed/lunobot/issues/323
