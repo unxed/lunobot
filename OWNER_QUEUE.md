@@ -122,7 +122,7 @@ id, адресат и проект не нужны (пишет с телефон
 Поручение: продолжить FastStone-under-Wine workbench из `faststone/HANDOFF.md`: восстановить закреплённый baseline, устранить общий GUI bootstrap blocker, получить проверяемое реальное GUI-окно, затем воспроизводить и проверять указанные Wine/FastStone дефекты и довести portable/patch evidence по условиям handoff.
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
 Состояние: взял в работу — Лунобот-2, 24-11-2026 19:11:08 UTC
-Прогресс 29-11-2026 00:45:57 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): проверен exact-SHA артефакт unxed/sandbox#26 на `78794a6b943f52a386c99ed4be387830573b2022`; GUI assertions красные во всех 6 сценариях, хотя workflow зелёный. Наблюдения и следующий диагностический шаг записаны в https://github.com/unxed/lunobot/issues/280#issuecomment-7248331671; причина и исправление не заявлены.
+Прогресс 29-11-2026 02:33:24 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): сопоставлены direct `WM_MOUSEHWHEEL` результаты на точном SHA `78794a6b943f52a386c99ed4be387830573b2022`: native Windows сдвигает ListView 3072→2865 (return 1), Wine оставляет 3072 (return 0); получатель и цепочка событий проверены. Артефакты и ограничения вывода: https://github.com/unxed/lunobot/issues/280#issuecomment-7249494406. Следующий шаг — сравнить стили, scroll range и subclass/message path, не заявляя пока причину или fix.
 --
 ## account-323
 Заметка владельца: https://github.com/unxed/lunobot/issues/323
