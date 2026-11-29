@@ -122,7 +122,7 @@ id, адресат и проект не нужны (пишет с телефон
 Поручение: продолжить FastStone-under-Wine workbench из `faststone/HANDOFF.md`: восстановить закреплённый baseline, устранить общий GUI bootstrap blocker, получить проверяемое реальное GUI-окно, затем воспроизводить и проверять указанные Wine/FastStone дефекты и довести portable/patch evidence по условиям handoff.
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
 Состояние: взял в работу — Лунобот-2, 24-11-2026 19:11:08 UTC
-Прогресс 29-11-2026 02:33:24 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): сопоставлены direct `WM_MOUSEHWHEEL` результаты на точном SHA `78794a6b943f52a386c99ed4be387830573b2022`: native Windows сдвигает ListView 3072→2865 (return 1), Wine оставляет 3072 (return 0); получатель и цепочка событий проверены. Артефакты и ограничения вывода: https://github.com/unxed/lunobot/issues/280#issuecomment-7249494406. Следующий шаг — сравнить стили, scroll range и subclass/message path, не заявляя пока причину или fix.
+Прогресс 29-11-2026 03:01:20 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): сопоставил Windows/Wine 8.5 на exact SHA 78794a6b: style/exstyle/class/parent и page совпадают, max отличается на 4; прямой WM_MOUSEHWHEEL в Wine доходит, но не сдвигает ListView (return 0), Windows меняет 3072→2865 (return 1). Subclass chain не установлена; детали: https://github.com/unxed/lunobot/issues/280#issuecomment-7249787569.
 --
 ## account-323
 Заметка владельца: https://github.com/unxed/lunobot/issues/323
