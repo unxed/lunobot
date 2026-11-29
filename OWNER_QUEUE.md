@@ -123,7 +123,7 @@ id, адресат и проект не нужны (пишет с телефон
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
 Состояние: взял в работу — Лунобот-2, 24-11-2026 19:11:08 UTC
 --
-Прогресс 29-11-2026 16:34:33 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): PR unxed/sandbox#30 открыт на sha `617544b0e15941257d306a10b31bb8d4fcad2a77`; три точных GitHub Actions прогона в пути и записаны в CI.md; это только pre-entry module inventory, subclass/GetProcAddress не перехватываются.
+Прогресс 29-11-2026 18:25:37 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): PR unxed/sandbox#30 влит (merge `1d186fc`); exact-SHA отчёт и границы pre-entry probe записаны в https://github.com/unxed/lunobot/issues/280#issuecomment-7260460983. Продолжение: отдельная трассировка динамических API/subclass; причина wheel/paint не установлена.
 ## account-323
 Заметка владельца: https://github.com/unxed/lunobot/issues/323
 Проект: fix-it-in-wine
