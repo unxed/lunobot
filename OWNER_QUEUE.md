@@ -121,11 +121,9 @@ id, адресат и проект не нужны (пишет с телефон
 Проект: sandbox (faststone)
 Поручение: продолжить FastStone-under-Wine workbench из `faststone/HANDOFF.md`: восстановить закреплённый baseline, устранить общий GUI bootstrap blocker, получить проверяемое реальное GUI-окно, затем воспроизводить и проверять указанные Wine/FastStone дефекты и довести portable/patch evidence по условиям handoff.
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
-Состояние: взял в работу — Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), 30-11-2026 03:56:06 UTC
-Прогресс 30-11-2026 03:05:14 UTC (Лунобот-2 (node e65adfdb29b05535c1eb5c7a; LNX)): exact-SHA run 46339679049 checked and recorded in projects/sandbox/status/280.md; next: isolate the 8.5 pre-entry probe launch failure and continue bounded runtime tracing.
+Состояние: свободно30-11-2026 03:56:06 UTC
 --
-Прогресс 30-11-2026 02:07:39 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): exact-SHA PR #31 evidence reviewed; 35-module snapshot was complete, no dynamic calls traced. GUI assertions and next step are recorded in projects/sandbox/status/280.md and https://github.com/unxed/lunobot/issues/280#issuecomment-7266722277.
-Прогресс 30-11-2026 02:15:24 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): запушена диагностическая ветка `tmp/19d3/sandbox-280-runtime-modules-1130`, SHA `37adf374ee73e956f597df81aee8196c3f281225`; добавлен runtime-снимок списка DLL с отметкой новых после pre-entry. Это не трассировка вызовов `GetProcAddress`/регистрации subclass; exact run [46339679049](https://github.com/unxed/sandbox/actions/runs/46339679049) ещё выполняется. Подробности: `projects/sandbox/status/280.md`.
+Прогресс 30-11-2026 04:00:02 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): проверены tick-all и health для f4/vtui; задача выбрана, точный GUI run 46339679049 уже был записан в status/280.md. Повторное скачивание артефакта превысило таймаут; код не менялся. Следующий шаг: получить runtime artifact и локализовать отказ запуска 8.5.
 ## account-323
 Заметка владельца: https://github.com/unxed/lunobot/issues/323
 Проект: fix-it-in-wine
