@@ -123,7 +123,7 @@ id, адресат и проект не нужны (пишет с телефон
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
 Состояние: взял в работу — Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), 30-11-2026 02:00:55 UTC (подхвачено после протухшего захвата)
 --
-Прогресс 30-11-2026 02:00:55 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): после PR #31 merge ed5974d с точными checks; следующая часть — ограниченная динамическая трассировка API/subclass, root cause пока не установлен.
+Прогресс 30-11-2026 02:07:39 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): exact-SHA PR #31 evidence reviewed; 35-module snapshot was complete, no dynamic calls traced. GUI assertions and next step are recorded in projects/sandbox/status/280.md and https://github.com/unxed/lunobot/issues/280#issuecomment-7266722277.
 ## account-323
 Заметка владельца: https://github.com/unxed/lunobot/issues/323
 Проект: fix-it-in-wine
