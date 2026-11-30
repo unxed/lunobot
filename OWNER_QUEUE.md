@@ -121,8 +121,8 @@ id, адресат и проект не нужны (пишет с телефон
 Проект: sandbox (faststone)
 Поручение: продолжить FastStone-under-Wine workbench из `faststone/HANDOFF.md`: восстановить закреплённый baseline, устранить общий GUI bootstrap blocker, получить проверяемое реальное GUI-окно, затем воспроизводить и проверять указанные Wine/FastStone дефекты и довести portable/patch evidence по условиям handoff.
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
-Состояние: взял в работу — Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), 30-11-2026 11:09:58 UTC
-Прогресс 30-11-2026 09:02:00 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): захват снят — круг 881 раннера lunobot-round-luna-high.sh окончен (код 124); продолжать по тикету поручения и status/.
+Состояние: припарковано — разобран exact-SHA GUI artifact run 46383992179; измерения подтверждены, причина не установлена; следующий шаг: native comparison на том же harness SHA.
+Прогресс 30-11-2026 11:13:09 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): exact-SHA run 46383992179 на ffb72fba завершён; in-process scrollbar queries успешны, wheel position 0, LVM_SCROLL 3072, direct WM_MOUSEHWHEEL возвращает 0 в 5.6 и 8.5. Детали/ограничения: unxed/lunobot#280; следующий шаг — same-harness native comparison.
 --
 Прогресс 30-11-2026 08:35:26 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): захват queue-account-280 взят; изучены актуальные ограничения и статус, следующий безопасный шаг — продолжить same-process probe; код ещё не менялся.
 Прогресс 30-11-2026 09:24 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): опубликована статическая проверка probe и сохранён текущий блокер без повторного опроса незавершённого workflow. Разбор exact-SHA GUI artifact остаётся следующим шагом.
