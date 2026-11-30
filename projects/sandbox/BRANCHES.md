@@ -11,3 +11,5 @@
 27-11-2026 04:28:25 Лунобот-2, ветка lunobot/pr/280-direct-wheel-dispatch для https://github.com/unxed/lunobot/issues/280
 
 29-11-2026 22:21:34 Лунобот-2, ветка lunobot/urgent/280-static-import-cap для https://github.com/unxed/lunobot/issues/280
+
+30-11-2026 02:15:24 Лунобот-2, ветка `tmp/19d3/sandbox-280-runtime-modules-1130` для https://github.com/unxed/lunobot/issues/280
