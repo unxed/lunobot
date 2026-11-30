@@ -121,8 +121,8 @@ id, адресат и проект не нужны (пишет с телефон
 Проект: sandbox (faststone)
 Поручение: продолжить FastStone-under-Wine workbench из `faststone/HANDOFF.md`: восстановить закреплённый baseline, устранить общий GUI bootstrap blocker, получить проверяемое реальное GUI-окно, затем воспроизводить и проверять указанные Wine/FastStone дефекты и довести portable/patch evidence по условиям handoff.
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
-Состояние: взял в работу — Лунобот-2, 30-11-2026 13:35:26 UTC
-Прогресс 30-11-2026 13:35 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): запущен exact-SHA native GUI reference unxed/sandbox run 46429316444 на main SHA ffb72fba1e9a5a1adc878918fe278e90c67b4eb2; ref exact, Windows Server 2022, conclusion ожидается; следующее — разобрать artifact и сравнить same-process wheel/scroll/paint.
+Состояние: припарковано — exact-SHA native reference разобран; следующий шаг: сопоставить direct-horizontal-wheel/WndProc return, которых нет в native artifact.
+Прогресс 30-11-2026 13:39 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): run [46429316444](https://github.com/unxed/sandbox/actions/runs/46429316444) completed/success на SHA ffb72fba1e9a5a1adc878918fe278e90c67b4eb2; native FastStone 8.5 top — 53/53 assertions, wheel 828 px, LVM_SCROLL 3072 px, paint 81643 px. Сопоставлено с Wine run 46383992179: wheel 0, paint 0; причина не установлена, прямой WndProc comparison пока отсутствует.
 --
 Прогресс 30-11-2026 08:35:26 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): захват queue-account-280 взят; изучены актуальные ограничения и статус, следующий безопасный шаг — продолжить same-process probe; код ещё не менялся.
 Прогресс 30-11-2026 09:24 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): опубликована статическая проверка probe и сохранён текущий блокер без повторного опроса незавершённого workflow. Разбор exact-SHA GUI artifact остаётся следующим шагом.
