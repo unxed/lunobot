@@ -122,9 +122,8 @@ id, адресат и проект не нужны (пишет с телефон
 Поручение: продолжить FastStone-under-Wine workbench из `faststone/HANDOFF.md`: восстановить закреплённый baseline, устранить общий GUI bootstrap blocker, получить проверяемое реальное GUI-окно, затем воспроизводить и проверять указанные Wine/FastStone дефекты и довести portable/patch evidence по условиям handoff.
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
 Состояние: взял в работу — Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), 30-11-2026 08:04:56 UTC
-Прогресс 30-11-2026 07:44:12 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): захват снят — круг 879 раннера lunobot-round-luna-high.sh окончен (код 0); продолжать по тикету поручения и status/.
 --
-Прогресс 30-11-2026 07:35:15 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): запущен диагностический `faststone-gui-initial.yml` через workflow_dispatch на unxed/sandbox, ref `tmp/19d3/sandbox-280-scrollbarinfo-1121`, sha `e99ea946fac61b51850e1a23ca99408d8fa1c893`; run [46374564011](https://github.com/unxed/sandbox/actions/runs/46374564011) на момент проверки `in_progress`, GUI-результат не заявляется. Следующий шаг — разобрать exact-SHA evidence и по результату сузить wheel/scroll/paint сравнение.
+Прогресс 30-11-2026 08:08:53 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): exact-SHA run 46374564011 на e99ea946fac61b51850e1a23ca99408d8fa1c893 разобран; cross-process scrollbar queries вернули false, что не показывает in-process state. Точные GUI assertions и ограничения записаны в https://github.com/unxed/lunobot/issues/280#issuecomment-7272528461 и status/280.md; следующий шаг — разобрать актуальные same-process probe artifacts.
 ## account-323
 Заметка владельца: https://github.com/unxed/lunobot/issues/323
 Проект: fix-it-in-wine
