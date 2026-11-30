@@ -122,6 +122,7 @@ id, адресат и проект не нужны (пишет с телефон
 Поручение: продолжить FastStone-under-Wine workbench из `faststone/HANDOFF.md`: восстановить закреплённый baseline, устранить общий GUI bootstrap blocker, получить проверяемое реальное GUI-окно, затем воспроизводить и проверять указанные Wine/FastStone дефекты и довести portable/patch evidence по условиям handoff.
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
 Состояние: взял в работу — Лунобот-2, 30-11-2026 04:38:59 UTC
+Прогресс 30-11-2026 05:34 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): для запушенной диагностики запуска probe запущен exact-SHA GUI workflow [46360382744](https://github.com/unxed/sandbox/actions/runs/46360382744) на `ff5c0b94bf3041e8c0b49858a840d31a99528e9e`; результат ещё не проверен.
 --
 Прогресс 30-11-2026 05:08:00 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): в unxed/sandbox#280 разобран exact-SHA run 46339679049; `ERROR_DLL_INIT_FAILED` (1114) не указывает этап отказа. Добавлена инструментальная диагностика этапа запуска в `faststone/gui-suite.c`, commit `ff5c0b94bf3041e8c0b49858a840d31a99528e9e` запушен в `tmp/19d3/280-preentry-failure-stage-1130`; локальные build/tests не запускались по PROJECT.md. Осталось: проверить этот exact SHA в CI и продолжить по результату.
 ## account-323
