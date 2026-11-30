@@ -121,7 +121,8 @@ id, адресат и проект не нужны (пишет с телефон
 Проект: sandbox (faststone)
 Поручение: продолжить FastStone-under-Wine workbench из `faststone/HANDOFF.md`: восстановить закреплённый baseline, устранить общий GUI bootstrap blocker, получить проверяемое реальное GUI-окно, затем воспроизводить и проверять указанные Wine/FastStone дефекты и довести portable/patch evidence по условиям handoff.
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
-Состояние: взял в работу — Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), 30-11-2026 08:04:56 UTC
+Состояние: свободно
+Прогресс 30-11-2026 08:16:38 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): захват снят — круг 880 раннера lunobot-round-luna-high.sh окончен (код 0); продолжать по тикету поручения и status/.
 --
 Прогресс 30-11-2026 08:08:53 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): exact-SHA run 46374564011 на e99ea946fac61b51850e1a23ca99408d8fa1c893 разобран; cross-process scrollbar queries вернули false, что не показывает in-process state. Точные GUI assertions и ограничения записаны в https://github.com/unxed/lunobot/issues/280#issuecomment-7272528461 и status/280.md; следующий шаг — разобрать актуальные same-process probe artifacts.
 ## account-323
