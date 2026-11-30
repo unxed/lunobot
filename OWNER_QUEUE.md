@@ -122,9 +122,7 @@ id, адресат и проект не нужны (пишет с телефон
 Поручение: продолжить FastStone-under-Wine workbench из `faststone/HANDOFF.md`: восстановить закреплённый baseline, устранить общий GUI bootstrap blocker, получить проверяемое реальное GUI-окно, затем воспроизводить и проверять указанные Wine/FastStone дефекты и довести portable/patch evidence по условиям handoff.
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
 Состояние: взял в работу — Лунобот-2, 30-11-2026 22:03:04 UTC
-Прогресс 30-11-2026 14:53:05 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): захват снят — круг 891 раннера lunobot-round-luna-high.sh окончен (код 0); продолжать по тикету поручения и status/.
---
-Прогресс 30-11-2026 14:47:20 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): сопоставлены точные Wine/native GUI артефакты на SHA `ffb72fba1e9a5a1adc878918fe278e90c67b4eb2`: native 53/53, колесо 828 px, `LVM_SCROLL` 3072 px, paint 81643 px; в Wine direct `WM_MOUSEHWHEEL` возвращает 0 против native 1. Измерено отличие, не причина/фикс; детали: https://github.com/unxed/lunobot/issues/280#issuecomment-7281914787. Следом — локализовать обработчик без изменения поведения.
+Прогресс  UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): диагностический PR unxed/sandbox#32 с трассировкой динамических API опубликован; exact-SHA проверки запущены на 60b0caa, результат не заявлен.
 ## account-323
 Заметка владельца: https://github.com/unxed/lunobot/issues/323
 Проект: fix-it-in-wine
