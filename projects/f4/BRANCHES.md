@@ -13,3 +13,5 @@
 17-11-2026 00:57:00 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка lunobot/2148-settings-config для https://github.com/unxed/f4/issues/2148
 
 24-11-2026 05:30:15 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка lunobot/urgent/main-fix-19d3 для срочной починки main GO-2026-6974
+
+02-12-2026 04:25:28 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка lunobot/urgent/2402-sync для unxed/f4#2402 [urgent: по § 5 п. 3 — доводка PR человека]
