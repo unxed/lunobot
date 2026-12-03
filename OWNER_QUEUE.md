@@ -218,4 +218,4 @@ Marwin runtime и cc580 — https://github.com/unxed/Marwin#1 и https://github.
 Состояние: ждёт владельца — PR unxed/lunobot#342 требует независимого review: его автор — этот инстанс; собственное изменение не одобряю и не вливаю.
 
 
-Прогресс 30-11-2026 02:18:09 UTC (Лунобот-2 (node e65adfdb29b05535c1eb5c7a; LNX)): в run [46339679049](https://github.com/unxed/sandbox/actions/runs/46339679049) на SHA `37adf374ee73e956f597df81aee8196c3f281225` компиляция GUI driver/probe прошла; `gui-initial` ещё скачивает закреплённое ядро, runtime evidence пока нет. См. status/280.md и https://github.com/unxed/lunobot/issues/280#issuecomment-7266852891.
+Прогресс 03-12-2026 05:32:03 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): PR [unxed/sandbox#35](https://github.com/unxed/sandbox/pull/35) на SHA `1203872346963d8e18a6f845572bffb6cb323f28`; запущены exact-SHA GUI/bootstrap/native runs #95/#84/#29, в момент записи `in_progress`. Запись и границы измерения — projects/sandbox/status/280.md.
