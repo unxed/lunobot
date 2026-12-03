@@ -122,7 +122,7 @@ id, адресат и проект не нужны (пишет с телефон
 Поручение: продолжить FastStone-under-Wine workbench из `faststone/HANDOFF.md`: восстановить закреплённый baseline, устранить общий GUI bootstrap blocker, получить проверяемое реальное GUI-окно, затем воспроизводить и проверять указанные Wine/FastStone дефекты и довести portable/patch evidence по условиям handoff.
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
 Состояние: взял в работу — Лунобот-2, 01-12-2026 18:48:57 UTC
-Прогресс 03-12-2026 11:37:20 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): unxed/sandbox#35 слит; опубликована ветка `lunobot/urgent/280-delay-import-inventory`, sha `aefb9ea570779d6aa9b891ba2cd80f99ecd76335`, с ограниченной инвентаризацией named delay-import API для проверки одного из ранее неохваченных путей. Следующий шаг: открыть PR, проверить exact-SHA workflow evidence; использование импортов не утверждается.
+Прогресс 03-12-2026 11:44:21 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): открыт PR unxed/sandbox#36 на `aefb9ea570779d6aa9b891ba2cd80f99ecd76335`; exact-SHA runs 47097754786/47097754685/47097754581 записаны в CI.md и были in_progress. Проверка результата ещё не сделана; комментарий с ограничениями: https://github.com/unxed/lunobot/issues/280#issuecomment-7377014827.
 ## account-323
 Заметка владельца: https://github.com/unxed/lunobot/issues/323
 Проект: fix-it-in-wine
