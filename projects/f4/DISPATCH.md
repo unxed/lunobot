@@ -3,4 +3,4 @@
 Представление: генерируется janitor.py из refs/claims учётного репозитория; вручную не править.
 Захват и снятие — python3 tools/claims.py take|keepalive|drop (§ 8 инструкции).
 
-03-12-2026 22:49:43 Я Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), взял задачу https://github.com/unxed/f4/pull/2413 [urgent: по § 5 п. 3 — PR человека ждёт ответа]
+03-12-2026 23:13:55 Я Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), взял задачу https://github.com/unxed/f4/issues/2292 [land]
