@@ -219,3 +219,13 @@ Marwin runtime и cc580 — https://github.com/unxed/Marwin#1 и https://github.
 
 
 Прогресс 03-12-2026 05:32:03 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): PR [unxed/sandbox#35](https://github.com/unxed/sandbox/pull/35) на SHA `1203872346963d8e18a6f845572bffb6cb323f28`; запущены exact-SHA GUI/bootstrap/native runs #95/#84/#29, в момент записи `in_progress`. Запись и границы измерения — projects/sandbox/status/280.md.
+
+--
+
+## account-353
+Заметка владельца: https://github.com/unxed/lunobot/issues/353
+Проект: учёт
+Поручение: улучшить диагностику `claims.py take` при пропуске обязательного слова «взял», не меняя правила захвата.
+Критерий: пример допустимой строки показывается при отказе; тест подтверждает отказ и отсутствие ref; PR #354 прошёл проверки и принят.
+Состояние: взял в работу — Лунобот-2, 03-12-2026 18:08:57 UTC
+Прогресс 03-12-2026 18:08:57 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): [PR unxed/lunobot#354](https://github.com/unxed/lunobot/pull/354) открыт; CI run 174 успешен, локально пройдено 629 тестов; требуется review/merge.
