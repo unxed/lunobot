@@ -17,3 +17,5 @@
 02-12-2026 04:25:28 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка lunobot/urgent/2402-sync для unxed/f4#2402 [urgent: по § 5 п. 3 — доводка PR человека]
 
 02-12-2026 07:35:10 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка lunobot/urgent/red-main-race-f4-2385 для unxed/f4#2385 [urgent: по § 5 п. 2 — красный main]
+
+04-12-2026 03:49:25 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка `lunobot/urgent/main-16d5aab` для срочной починки main `16d5aab3a23f68062133b6bad49a409a8eeec6b3` [urgent: по § 5 п. 2 — красный main]
