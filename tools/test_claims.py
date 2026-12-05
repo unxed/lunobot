@@ -191,6 +191,12 @@ class TakeTest(GitCase):
         self.assertEqual(self.quiet(claims.take, self.b, "f4", both), 1)
         self.assertNotIn("refs/claims/f4/unxed-f4-8", self.remote_refs())
 
+    def test_gate_rejects_missing_verb_with_valid_example(self):
+        malformed = f"задача {F4.format(1)} [land]"
+        self.assertEqual(self.quiet(claims.take, self.a, "f4", malformed), 1)
+        self.assertIn("пример: «взял задачу", self.out)
+        self.assertEqual(self.remote_refs(), [])
+
     def test_gate_rejects_line_without_route(self):
         self.assertEqual(self.quiet(claims.take, self.a, "f4", line(1, tail="")), 1)
         self.assertIn("маршрут", self.out)
