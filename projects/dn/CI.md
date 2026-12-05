@@ -1,3 +1,1 @@
 # CI — dn
-
-30-11-2026 07:09 UTC, unxed/dn#176 K-76 PR [#196](https://github.com/unxed/dn/pull/196), exact SHA `29b881b9cdb00b7bf838d7fb5eb73a38c3e07c4b`: updated the PTY probe to include the OEM key's printable `;` character alongside VK/scan/control fields, so the event is not discarded by the current input parser; text policy passed (8/8), `git diff --check` clean. Commit `29b881b` pushed to `lunobot/pr/dn-176-k76`. Required PR runs `dn` [#46371581873], `dn-windows` [#46371581897], `dn-freebsd` [#46371581895], `class-migration` [#46371581915] queued at snapshot; waiting for `dn-linux` run/check. No success claimed; PR remains open and requires independent review.
