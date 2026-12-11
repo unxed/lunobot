@@ -18,6 +18,4 @@
 
 02-12-2026 07:35:10 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка lunobot/urgent/red-main-race-f4-2385 для unxed/f4#2385 [urgent: по § 5 п. 2 — красный main]
 
-11-12-2026 04:28:51 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка lunobot/urgent/redmain-7052-1211 для красного main GO-2026-7052 [urgent: по § 5 п. 2 — красный main]
-
 11-12-2026 05:39:09 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка lunobot/urgent/f4-go12612 для срочной починки красного поезда #2438 [urgent: по § 5 п. 2 — красный main]
