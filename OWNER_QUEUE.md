@@ -239,3 +239,4 @@ Marwin runtime и cc580 — https://github.com/unxed/Marwin#1 и https://github.
 Критерий: запуск привязан к SHA поезда, повторные tick не создают дубли; проверки подтверждают поведение.
 Состояние: взял в работу — Лунобот-2, 11-12-2026 22:53:30 UTC
 
+Прогресс 11-12-2026 23:08:26 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): PR [unxed/lunobot#358](https://github.com/unxed/lunobot/pull/358) запушен на SHA `0c5a0a7c3bd08c82ea9fbc4be996c555c50db6b8`; локально прошли 634 теста; обязательный CI run 48895099697 выполняется. Осталось: зелёный CI, независимый review и merge.
