@@ -63,6 +63,10 @@ STAGING_REFSPEC = f"+refs/heads/{STAGING}:refs/remotes/origin/{STAGING}"
 # чем освобождалось окно (starvation); 12 попыток с backoff 2+3*n — около 4 минут.
 LAND_ATTEMPTS = 12
 TRAIN_PREFIX = "lunobot/train/"
+# A train's pull_request event should start the full matrix. If GitHub misses that
+# event, dispatch the same workflow explicitly. Other workflows on the branch
+# (quick, sandbox, guards) are not the train's CI.
+TRAIN_CI_WORKFLOWS = {"unxed/f4": "build.yml"}
 MIN_COMMITS = 5
 MAX_AGE_MIN = 30
 # Прогоны main здесь не отменяются никогда — решение владельца («Preserve every main run»).
@@ -590,7 +594,9 @@ def own_ci_pending(repo, number):
     зелёные check-runs `quick` с push в staging: statusCheckRollup видел только их, и поезд
     выглядел зелёным — health писал «ждёт влития», а tick влил бы его без полной матрицы
     (21-10-2026, unxed/f4#2128). Ни одного прогона ветки поезда — поезд ещё не начал
-    проверяться, тоже pending. Ответ API не того вида — [] (прежнее поведение)."""
+    проверяться, тоже pending. Если нет запуска полной матрицы, безопасно вызывает настроенный
+    workflow_dispatch; sandbox и guards полной матрицей не считаются. Ответ API не того вида —
+    [] (прежнее поведение)."""
     pr = api(f"repos/{repo}/pulls/{number}", check=False)
     head = pr.get("head") if isinstance(pr, dict) else None
     if not isinstance(head, dict) or not head.get("sha") or not head.get("ref"):
@@ -598,8 +604,27 @@ def own_ci_pending(repo, number):
     data = api(f"repos/{repo}/actions/runs?head_sha={head['sha']}&per_page=100", check=False)
     if not isinstance(data, dict) or not isinstance(data.get("workflow_runs"), list):
         return []
-    own = [r for r in data["workflow_runs"] if r.get("head_branch") == head["ref"]]
+    workflow = TRAIN_CI_WORKFLOWS.get(repo)
+    own = [r for r in data["workflow_runs"]
+           if r.get("head_branch") == head["ref"] and
+           (not workflow or str(r.get("path", "")).endswith("/" + workflow))]
     if not own:
+        if workflow:
+            ref = api(f"repos/{repo}/git/ref/heads/{head['ref']}", check=False)
+            ref_sha = (ref.get("object") or {}).get("sha") if isinstance(ref, dict) else None
+            if ref_sha == head["sha"]:
+                dispatched = api(f"repos/{repo}/actions/workflows/{workflow}/dispatches",
+                                 "-X", "POST", "-f", f"ref={head['ref']}", check=False)
+                if dispatched is None:
+                    print(f"поезд #{number}: нет прогона {workflow} на {head['sha'][:9]} — "
+                          f"запустил полную матрицу на {head['ref']}")
+                else:
+                    message = dispatched.get("message", str(dispatched)) if isinstance(dispatched, dict) else str(dispatched)
+                    print(f"поезд #{number}: не удалось запустить {workflow} на {head['ref']}: {message}")
+            else:
+                current = str(ref_sha)[:9] if ref_sha else "неизвестный SHA"
+                print(f"поезд #{number}: не запускаю {workflow}: ветка {head['ref']} "
+                      f"сдвинулась с {head['sha'][:9]} на {current}")
         return [{"name": f"CI ветки {head['ref']} ещё не создан", "status": "QUEUED"}]
     return [{"name": r.get("name") or "", "status": (r.get("status") or "queued").upper()}
             for r in own if r.get("status") != "completed"]

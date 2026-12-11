@@ -825,6 +825,60 @@ class NightlyStaleTest(unittest.TestCase):
             self.assertFalse(train.nightly_is_stale("unxed/f4"))
 
 
+class MissingTrainCiTest(unittest.TestCase):
+    SHA = "a" * 40
+    REF = "lunobot/train/f4/261211-1954"
+
+    def call(self, runs=(), ref_sha=None, repo="unxed/f4"):
+        calls = []
+
+        def api(path, *args, check=True):
+            calls.append((path, args))
+            if path == f"repos/{repo}/pulls/7":
+                return {"head": {"sha": self.SHA, "ref": self.REF}}
+            if path == f"repos/{repo}/actions/runs?head_sha={self.SHA}&per_page=100":
+                return {"workflow_runs": list(runs)}
+            if path == f"repos/{repo}/git/ref/heads/{self.REF}":
+                return {"object": {"sha": ref_sha if ref_sha is not None else self.SHA}}
+            if path == f"repos/{repo}/actions/workflows/build.yml/dispatches":
+                return None
+            raise AssertionError(path)
+
+        with mock.patch.object(train, "api", side_effect=api), \
+                contextlib.redirect_stdout(io.StringIO()) as output:
+            result = train.own_ci_pending(repo, 7)
+        return result, calls, output.getvalue()
+
+    def test_missing_full_run_dispatches_workflow_on_exact_train_ref(self):
+        result, calls, output = self.call()
+        self.assertEqual(result, [{"name": f"CI ветки {self.REF} ещё не создан", "status": "QUEUED"}])
+        self.assertIn((f"repos/unxed/f4/actions/workflows/build.yml/dispatches",
+                       ("-X", "POST", "-f", f"ref={self.REF}")), calls)
+        self.assertIn(self.SHA[:9], output)
+
+    def test_existing_full_run_is_not_dispatched_twice(self):
+        run = {"path": ".github/workflows/build.yml", "head_branch": self.REF,
+               "status": "in_progress", "name": "CI"}
+        result, calls, _ = self.call(runs=[run])
+        self.assertEqual(result, [{"name": "CI", "status": "IN_PROGRESS"}])
+        self.assertFalse(any("/dispatches" in path for path, _ in calls))
+
+    def test_other_workflow_on_train_branch_does_not_satisfy_full_ci(self):
+        run = {"path": ".github/workflows/sandbox.yml", "head_branch": self.REF,
+               "status": "completed", "name": "sandbox"}
+        _, calls, _ = self.call(runs=[run])
+        self.assertTrue(any(path.endswith("/actions/workflows/build.yml/dispatches") for path, _ in calls))
+
+    def test_moved_train_ref_is_not_dispatched_for_stale_sha(self):
+        _, calls, output = self.call(ref_sha="b" * 40)
+        self.assertFalse(any("/dispatches" in path for path, _ in calls))
+        self.assertIn("сдвинулась", output)
+
+    def test_unconfigured_repository_keeps_pending_without_dispatch(self):
+        _, calls, _ = self.call(repo="unxed/vtui")
+        self.assertFalse(any("/dispatches" in path for path, _ in calls))
+
+
 class MainPushRunsTest(unittest.TestCase):
     def test_only_unfinished_push_runs_are_returned(self):
         resp = {"workflow_runs": [
