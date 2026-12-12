@@ -129,7 +129,7 @@ id, адресат и проект не нужны (пишет с телефон
 Поручение: исследовать спрос на закрытое государственное Windows-приложение без Linux-альтернативы и подготовить showcase по фактическим данным; не публиковать в WineHQ без согласия владельца.
 Критерий: ранжированный shortlist с источниками и цифрами, выбранный showcase issue создан в unxed/fix-it-in-wine, отчёт и ссылка в issue #323, поручение закрыто.
 Состояние: взял в работу — Лунобот-2, 12-12-2026 18:47:22 UTC (подхвачено после прежнего захвата 11-12-2026 16:47:56 UTC)
-Прогресс 12-12-2026 19:20:00 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): screened BSrE BeSign Desktop; official service-wide totals do not establish desktop demand, Mac/mobile alternatives exist, and license/Wine defect remain unverified. Excluded; details: https://github.com/unxed/lunobot/issues/323#issuecomment-7658185473.
+Прогресс 12-12-2026 20:51:19 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): screened FirstRate5 and excluded it: substantial demand and government provenance are supported, but closed-source status and a product-specific Wine failure are unverified; WineHQ indexes a Platinum rating. Evidence: https://github.com/unxed/lunobot/issues/323#issuecomment-7659616465.
 ## account-322
 Заметка владельца: https://github.com/unxed/lunobot/issues/322
 Проект: dllmgr
