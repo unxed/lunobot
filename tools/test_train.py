@@ -860,7 +860,16 @@ class MissingTrainCiTest(unittest.TestCase):
         run = {"path": ".github/workflows/build.yml", "head_branch": self.REF,
                "status": "in_progress", "name": "CI"}
         result, calls, _ = self.call(runs=[run])
-        self.assertEqual(result, [{"name": "CI", "status": "IN_PROGRESS"}])
+        self.assertEqual(result, [{"name": "CI", "status": "IN_PROGRESS",
+                                   "conclusion": None}])
+        self.assertFalse(any("/dispatches" in path for path, _ in calls))
+
+    def test_completed_failed_full_run_is_kept_as_failed_check(self):
+        run = {"path": ".github/workflows/build.yml", "head_branch": self.REF,
+               "status": "completed", "conclusion": "failure", "name": "CI"}
+        result, calls, _ = self.call(runs=[run])
+        self.assertEqual(result, [{"name": "CI", "status": "COMPLETED",
+                                   "conclusion": "FAILURE"}])
         self.assertFalse(any("/dispatches" in path for path, _ in calls))
 
     def test_other_workflow_on_train_branch_does_not_satisfy_full_ci(self):
@@ -1294,6 +1303,29 @@ class RollupRestRerunTest(unittest.TestCase):
             checks, pending, failed, cancelled = train.rollup("o/r", 5)
         self.assertEqual(pending, [])
         self.assertEqual(failed, [checks[0]])
+
+    def test_failed_dispatched_train_matrix_overrides_green_pr_rollup(self):
+        output = ('{"statusCheckRollup":[{"name":"quick",'
+                  '"status":"COMPLETED","conclusion":"SUCCESS"}]}')
+
+        def api(path, *args, check=True):
+            if path == "repos/unxed/f4/pulls/5":
+                return {"head": {"sha": "abc", "ref": "lunobot/train/f4/test"}}
+            if path == "repos/unxed/f4/actions/runs?head_sha=abc&per_page=100":
+                return {"workflow_runs": [{"path": ".github/workflows/build.yml",
+                                            "head_branch": "lunobot/train/f4/test",
+                                            "status": "completed", "conclusion": "failure",
+                                            "name": "CI"}]}
+            raise AssertionError(path)
+
+        with mock.patch.object(train, "run", return_value=_proc(0, output)), \
+                mock.patch.object(train, "api", side_effect=api):
+            checks, pending, failed, cancelled = train.rollup("unxed/f4", 5)
+        self.assertEqual(pending, [])
+        self.assertEqual(len(failed), 1)
+        self.assertEqual(failed[0]["name"], "CI")
+        self.assertEqual(failed[0]["conclusion"], "FAILURE")
+        self.assertEqual(cancelled, [])
 
     def test_failed_check_from_rest_can_be_rerun(self):
         def api(path, *args, check=True):

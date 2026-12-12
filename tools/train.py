@@ -626,8 +626,10 @@ def own_ci_pending(repo, number):
                 print(f"поезд #{number}: не запускаю {workflow}: ветка {head['ref']} "
                       f"сдвинулась с {head['sha'][:9]} на {current}")
         return [{"name": f"CI ветки {head['ref']} ещё не создан", "status": "QUEUED"}]
-    return [{"name": r.get("name") or "", "status": (r.get("status") or "queued").upper()}
-            for r in own if r.get("status") != "completed"]
+    return [{"name": r.get("name") or "",
+             "status": (r.get("status") or "queued").upper(),
+             "conclusion": (r.get("conclusion") or "").upper() or None}
+            for r in own]
 
 
 def rollup(repo, number):
