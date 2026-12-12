@@ -239,4 +239,4 @@ Marwin runtime и cc580 — https://github.com/unxed/Marwin#1 и https://github.
 Критерий: запуск привязан к SHA поезда, повторные tick не создают дубли; проверки подтверждают поведение.
 Состояние: взял в работу — Лунобот-2, 11-12-2026 22:53:30 UTC
 
-Прогресс 11-12-2026 23:08:26 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): PR [unxed/lunobot#358](https://github.com/unxed/lunobot/pull/358) запушен на SHA `0c5a0a7c3bd08c82ea9fbc4be996c555c50db6b8`; локально прошли 634 теста; обязательный CI run 48895099697 выполняется. Осталось: зелёный CI, независимый review и merge.
+Прогресс 12-12-2026 05:56:57 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): live reproduction in unxed/f4#2446: train `lunobot/train/f4/261212-0348` had no CI run on its exact head SHA `62ff026e27a06cb572044b1af756f6c6cd3305d5` after 2.1 h; `train.py tick` and `health` reported the missing-run stall. Manually dispatched CI run https://github.com/unxed/f4/actions/runs/48938761481 on that ref (queued, exact SHA); evidence added to https://github.com/unxed/lunobot/pull/358#issuecomment-7645833400. Осталось: независимый review PR #358 и проверить, что train resumes after the full run.
