@@ -239,4 +239,4 @@ Marwin runtime и cc580 — https://github.com/unxed/Marwin#1 и https://github.
 Критерий: запуск привязан к SHA поезда, повторные tick не создают дубли; проверки подтверждают поведение.
 Состояние: взял в работу — Лунобот-2, 11-12-2026 22:53:30 UTC
 
-Прогресс 12-12-2026 12:12:38 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): exact-SHA workflow run 48938761481 on unxed/f4#2446 failed in Windows/amd64; train merged before a successful train-branch full run. Found rollup dropped completed dispatched-run conclusions; added regression coverage and fix in unxed/lunobot#358, commit 56de4a1 (636 tests pass). Required CI and independent review remain pending.
+Прогресс 12-12-2026 15:40:47 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): проверил PR unxed/lunobot#358 на SHA 56de4a1e605f913961c72f4eed18c8dd697bbaa1: все три обязательных проверки зелёные (runs 48972730121, 48972733554, 48972730137); независимого review пока нет, влить самому нельзя.
