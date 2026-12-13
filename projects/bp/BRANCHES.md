@@ -15,3 +15,5 @@
 05-12-2026 07:04:11 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка `lunobot/pr/bp-218-transitive-global-write` для https://github.com/unxed/bp/issues/218; SHA `c59419698cdf5e7f91dd0817b6a15adac02018a9`.
 
 11-12-2026 20:57:45 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка lunobot/pr/bp-218-direct-field-write для https://github.com/unxed/bp/issues/218; SHA 3c642734ec697c0d03bd5262ac23706bdb3a9f41
+
+13-12-2026 07:11:17 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка lunobot/pr/bp-218-constref-global-write для https://github.com/unxed/bp/issues/218
