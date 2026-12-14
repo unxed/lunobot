@@ -23,3 +23,5 @@ PR, ждущие результатов обязательных проверо�
 13-12-2026 08:02:19 Лунобот-2, тикет https://github.com/unxed/lunobot/issues/360, PR [#361](https://github.com/unxed/lunobot/pull/361), коммит 668e305, прогон [#16458](https://github.com/unxed/lunobot/actions/runs/49084865999)
 
 14-12-2026 00:48:02 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), тикет https://github.com/unxed/lunobot/issues/362, PR [#363](https://github.com/unxed/lunobot/pull/363), коммит 408d9e8d04b96ffc92a9147ea7ab1266a2abf3c6, прогон [#180](https://github.com/unxed/lunobot/actions/runs/49187296377)
+
+14-12-2026 00:51:38 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), тикет https://github.com/unxed/lunobot/issues/364, PR [#365](https://github.com/unxed/lunobot/pull/365), коммит 7121930036ce7b047c93a917b6d38793c2f1e676, прогон [#182](https://github.com/unxed/lunobot/actions/runs/49188198087)
