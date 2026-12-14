@@ -1,7 +1,7 @@
 import io
 import json
 import unittest
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from types import SimpleNamespace
 from unittest.mock import call, patch
 
@@ -121,6 +121,28 @@ class PrStateTest(unittest.TestCase):
                 patch.object(sweep, "age_of", return_value=sweep.timedelta(hours=48)):
             n = sweep.branches(True, set(), ["unxed/f4"])
         self.assertEqual((n, deleted), (0, []))
+
+
+class StalePrsTest(unittest.TestCase):
+    PR = {
+        "number": 234,
+        "html_url": "https://github.com/unxed/bp/pull/234",
+        "head": {"ref": "lunobot/pr/bp-183-get-latest"},
+        "updated_at": "2026-12-10T00:00:00Z",
+    }
+
+    def test_status_reference_suppresses_stale_pr_warning(self):
+        output = io.StringIO()
+        with patch.object(sweep, "gh_all", return_value=[self.PR]), redirect_stdout(output):
+            sweep.stale_prs(self.PR["html_url"] + ": do not merge without independent review",
+                            ["unxed/bp"])
+        self.assertEqual(output.getvalue(), "")
+
+    def test_untracked_stale_pr_still_warns(self):
+        output = io.StringIO()
+        with patch.object(sweep, "gh_all", return_value=[self.PR]), redirect_stdout(output):
+            sweep.stale_prs("", ["unxed/bp"])
+        self.assertIn("unxed/bp#234", output.getvalue())
 
 
 class ReferencesTest(unittest.TestCase):
