@@ -3,6 +3,7 @@
 - Задачи: тикеты https://github.com/blue-panels/mcommander (upstream; у бота там только `pull`, ни меток, ни мержа). Флот берёт
   только тикеты, заведённые владельцем или по unxed/f4#2115 (спека far2l compatibility, `docs/FAR2L_COMPAT.md` в f4);
   чужие тикеты upstream не триажит по существу и не исправляет без отдельного слова владельца (§ 2, § 3 «Делай только то, что просили»).
+- TRIAGE exclusions: https://github.com/blue-panels/mcommander/issues/494 — автор iziGor; не относится к разрешённым задачам.
 - Код: https://github.com/unxed/mcommander — форк blue-panels/mcommander (M-Commander, производный от Midnight Commander;
   C, сборка meson). Ветка по умолчанию `master`; issues в форке выключены (тикеты — только в upstream).
 - PR: ветка `lunobot/pr/<ключ>` в форке от свежего upstream `master` → PR `unxed:lunobot/pr/<ключ>` → `blue-panels/mcommander:master`
