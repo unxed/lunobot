@@ -129,7 +129,7 @@ id, адресат и проект не нужны (пишет с телефон
 Поручение: исследовать спрос на закрытое государственное Windows-приложение без Linux-альтернативы и подготовить showcase по фактическим данным; не публиковать в WineHQ без согласия владельца.
 Критерий: ранжированный shortlist с источниками и цифрами, выбранный showcase issue создан в unxed/fix-it-in-wine, отчёт и ссылка в issue #323, поручение закрыто.
 Состояние: взял в работу — Лунобот-2, 12-12-2026 18:47:22 UTC (подхвачено после прежнего захвата 11-12-2026 16:47:56 UTC)
-Прогресс 14-12-2026 23:29:53 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): screened FECFile; official FEC confirms a current free Windows desktop release, but product-specific demand and a verifiable Wine failure remain unproven; FECFile+ availability for ordinary filers is unclear. Evidence: https://github.com/unxed/lunobot/issues/323#issuecomment-7717444325.
+Прогресс 15-12-2026 00:08:14 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): проверил официальные страницы FEC: FECFile+ остаётся развивающимся продуктом с ограниченной группой поддерживаемых комитетов и тестовыми неофициальными отчётами; обычная доступность пока не подтверждена. FECFile не выбран: спрос на сам desktop-клиент и Wine-дефект не доказаны. Подробности: https://github.com/unxed/lunobot/issues/323#issuecomment-7718284124.
 ## account-322
 Заметка владельца: https://github.com/unxed/lunobot/issues/322
 Проект: dllmgr
