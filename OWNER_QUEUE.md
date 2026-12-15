@@ -129,7 +129,7 @@ id, адресат и проект не нужны (пишет с телефон
 Поручение: исследовать спрос на закрытое государственное Windows-приложение без Linux-альтернативы и подготовить showcase по фактическим данным; не публиковать в WineHQ без согласия владельца.
 Критерий: ранжированный shortlist с источниками и цифрами, выбранный showcase issue создан в unxed/fix-it-in-wine, отчёт и ссылка в issue #323, поручение закрыто.
 Состояние: взял в работу — Лунобот-2, 12-12-2026 18:47:22 UTC (подхвачено после прежнего захвата 11-12-2026 16:47:56 UTC)
-Прогресс 15-12-2026 02:14:04 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): screened PC-Axis 2008; old WineHQ test reports no failure and SCB says PxWin replaced it; details: https://github.com/unxed/lunobot/issues/323#issuecomment-7720853234.
+Прогресс 15-12-2026 02:46:51 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): screened CSPro 8.1.6: official Census sources establish broad use and Windows-only desktop; only Wine 2.0-era failure found, no current repro. Details: https://github.com/unxed/lunobot/issues/323#issuecomment-7721521378.
 ## account-322
 Заметка владельца: https://github.com/unxed/lunobot/issues/322
 Проект: dllmgr
