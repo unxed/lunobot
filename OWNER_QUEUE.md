@@ -84,7 +84,7 @@ id, адресат и проект не нужны (пишет с телефон
 Дополнение владельца 05-11-2026 (после окончания переписывания, сразу в работу не брать): имена в API tv3 в точности как у magiblot/tvision; инструкция dn «как повторить оживление dn с нуля на базе официальных исходников» актуальна и юзабельна — unxed/dn#189 (https://github.com/unxed/tv3/issues/12#issuecomment-6662646855).
 Состояние: взял в работу — Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), 15-12-2026 19:02:29 UTC
 --
-Прогресс 15-12-2026 19:05 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): C1 проверена: PR #31 CI all-green на `52d2beb`; audit run 49612076910 — baseline AUDIT PASS, расширенный corpus AUDIT FAIL с 4 совпадениями tvdelphi в tvmenus/textview (артефакт проверен и удалён). Для C2 `720d06a` запущены CI run 49622583385 и exact-SHA standard/strict audit run 49622583319; результаты ещё не получены.
+Прогресс 15-12-2026 19:08 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): C2 `720d06a` CI run 49622583385 прошёл на точном SHA (linux, linux-aarch64, pty, windows-x86_64, generated); audit run 49622583319 завершился, строгий профиль на ветке даёт AUDIT FAIL (2795 совпадений, 32 известных). Не сливал: legacy tree пока не проходит новый gate; ветка остаётся запаркованной.
 ## account-270
 Заметка владельца: https://github.com/unxed/lunobot/issues/270
 Проект: учёт
