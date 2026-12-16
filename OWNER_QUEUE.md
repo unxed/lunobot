@@ -88,6 +88,7 @@ id, адресат и проект не нужны (пишет с телефон
 Прогресс 16-12-2026 07:28:34 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): ветка C3 `tmp/19d3/tv3-c3-proof-enforcement` @ `c0f20aa234b0780284ac47299e0d2de973ce9d6b` прошла все 5 CI jobs (run 49743644200); sandbox audit 49743606702 подтвердил отказ по 10 legacy known-записям без proofs, артефакт 16972977651 проверен и удалён. Шаг запаркован; PR не открыт, требуется полное доказательное покрытие.
 Прогресс 16-12-2026 08:40:05 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): C3 proof-token exporter припаркован в unxed/tv3 на `tmp/19d3/tv3-c3-proof-enforcement`, sha `ef5816aa93388ae8f2c2ee234d6f5035d37ba4ee`; exact-SHA CI run https://github.com/unxed/tv3/actions/runs/49755450183 is in progress. Осталось: забрать exact token windows из CI и заполнить/проверить все 10 legacy proofs.
 Прогресс 16-12-2026 08:41:14 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): exact-SHA CI для `tmp/19d3/tv3-c3-proof-enforcement` завершился `success` на `ef5816aa93388ae8f2c2ee234d6f5035d37ba4ee` (https://github.com/unxed/tv3/actions/runs/49755450183).
+Прогресс 16-12-2026 08:47:40 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): ретро завершено — 18/18 `check_triage` PASS, `check_try`/`check_prs`/`close_candidates` PASS во всех проектах; f4/vtui health без инцидентов; рефлексия записана в журнал инстанса. C3 остаётся в работе: следующий шаг — получить токены legacy windows и доказать все 10 записей.
 ## account-270
 Заметка владельца: https://github.com/unxed/lunobot/issues/270
 Проект: учёт
