@@ -1749,6 +1749,16 @@ def dispatch_format_warn(root=None):
                   f"Проверь: python3 tools/check_dispatch.py projects/{name}/DISPATCH.md")
 
 
+def land_context_ok():
+    """Fail fast when `land` is launched outside the project's Git checkout."""
+    result = run("git", "rev-parse", "--show-toplevel", check=False)
+    if result.returncode:
+        print("land: текущая папка не является Git-репозиторием. Запускай train.py land из "
+              "рабочего клона проекта; ничего не изменено.")
+        return False
+    return True
+
+
 QUICK_TIP_WAIT_MIN = 10
 
 
@@ -2340,6 +2350,8 @@ def main(argv):
         unknown = [a for a in rest if a != "--fix-staging"]
         if unknown:
             print(f"land: неизвестные аргументы {unknown} — ничего не сделано; допустим только --fix-staging")
+            return 2
+        if not land_context_ok():
             return 2
         return land(fix="--fix-staging" in rest)
     if cmd == "tick-all":
