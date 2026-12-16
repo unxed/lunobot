@@ -477,6 +477,11 @@ def healed_by_revert(fix_bodies, staging_bodies):
 
 
 def land(fix=False):
+    checkout = run("git", "rev-parse", "--show-toplevel", check=False)
+    if checkout.returncode:
+        print("land: запусти train.py land из рабочего git-клона проекта; ничего не изменено",
+              file=sys.stderr)
+        return 2
     run("git", "fetch", "-q", "origin", STAGING_REFSPEC)
     commits = run("git", "log", "--format=%H%x00%B%x01", f"origin/{STAGING}..HEAD").stdout
     msgs = parse_land_commits(commits)

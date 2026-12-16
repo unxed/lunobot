@@ -1744,6 +1744,16 @@ class LandCommitParseTest(unittest.TestCase):
         self.assertEqual(train.parse_land_commits(output), [
             (first, "first body"), (second, "second body")])
 
+    def test_land_outside_git_checkout_fails_before_fetch(self):
+        outside = _proc(128, "", "fatal: not a git repository")
+        error = io.StringIO()
+        with mock.patch.object(train, "run", return_value=outside) as run, \
+                contextlib.redirect_stderr(error):
+            self.assertEqual(train.land(), 2)
+        run.assert_called_once_with("git", "rev-parse", "--show-toplevel", check=False)
+        self.assertIn("рабочего git-клона проекта", error.getvalue())
+        self.assertIn("ничего не изменено", error.getvalue())
+
 
 class HealedByRevertTest(unittest.TestCase):
     URL = "https://github.com/unxed/f4/actions/runs/39017396343"
