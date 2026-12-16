@@ -3,4 +3,4 @@
 Представление: генерируется janitor.py из refs/claims учётного репозитория; вручную не править.
 Захват и снятие — python3 tools/claims.py take|keepalive|drop (§ 8 инструкции).
 
-16-12-2026 09:45:27 Я Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), взял кастомную задачу «account-240: continue C3 proof-enforcement» по § 8 [urgent: по § 4 п. 1 — поручение владельца]
+16-12-2026 10:12:16 Я Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), взял кастомную задачу «account-240: C3 proof-enforcement, проверить допустимость оставшихся legacy окон» по § 8 [urgent: по § 4 п. 1 — поручение владельца]
