@@ -1,0 +1,17 @@
+{
+  "did": [
+    "Проверил завершение sandbox export run 49761122185 и получил exact token arrays для 10 known windows.",
+    "Добавил и запушил три подтверждённых source proofs (tv3 commit b11d30e); полный checker остаётся fail-closed: 7 известных записей без доказательства.",
+    "Записал остаточный блокер в projects/tv3/status/12.md и OWNER_QUEUE.md; незнакомые round-snapshots не удалял."
+  ],
+  "friction": [
+    {
+      "tag": "proof-model-gap",
+      "text": "Текущая проверка требует лексически точного соответствия Pascal токенов C++ API/типам: legacy окна используют inc/dec, word/integer/byte, а разрешённый C++ код — иные конструкции/uint8_t. Три tvformat окна исторические, без явного разрешённого источника. Не стал маскировать это фальшивыми citation или расширением allowlist."
+    }
+  ],
+  "ideas": [
+    "До включения строгого legacy proof gate формализовать безопасное обоснование эквивалентности Pascal intrinsic/type mappings и исторических заимствований, с отдельным тестированием против обхода checker."
+  ],
+  "main_advanced": null
+}
