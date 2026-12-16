@@ -1792,6 +1792,20 @@ class MainHelpTest(unittest.TestCase):
         land.assert_not_called()
         self.assertIn("--fix-staging", out)
 
+    def test_land_outside_git_checkout_fails_before_fetching(self):
+        failure = subprocess.CompletedProcess(
+            ["git", "rev-parse", "--show-toplevel"], 128, "", "fatal: not a git repository")
+        out = io.StringIO()
+        with mock.patch.object(train, "run", return_value=failure) as git_run, \
+                mock.patch.object(train, "land") as land, \
+                contextlib.redirect_stdout(out):
+            rc = train.main(["land"])
+        self.assertEqual(rc, 2)
+        land.assert_not_called()
+        git_run.assert_called_once_with("git", "rev-parse", "--show-toplevel", check=False)
+        self.assertIn("из рабочего клона проекта", out.getvalue())
+        self.assertIn("ничего не изменено", out.getvalue())
+
     def test_tick_all_invalid_arguments_show_command_specific_help(self):
         for argv in (["tick-all"], ["tick-all", "--sign"],
                      ["tick-all", "--sign", "sig", "extra"]):
