@@ -695,6 +695,12 @@ def tickets(repo, commits):
     return out
 
 
+def cross_project_ticket(repo, key):
+    """True when a Touch ticket belongs to a repository other than the train's repo."""
+    ticket_repo, separator, _ = key.rpartition("#")
+    return bool(separator and "/" in ticket_repo and ticket_repo != repo)
+
+
 def _short(text):
     text = " ".join(text.split())
     return text if len(text) <= SUMMARY_LEN else text[:SUMMARY_LEN - 1].rstrip() + "…"
@@ -2060,11 +2066,15 @@ def train_step(repo, sign):
         how = "merge-коммит (main ушёл вперёд — прогон main не отменять, § 7.3)"
     if repo in TAG_AFTER_MERGE:
         tag_next(repo)
-    print(f"поезд #{n} ВЛИТ ({how}). Теперь по каждому тикету — «Пробуйте!» с текстом ниже "
+    print(f"поезд #{n} ВЛИТ ({how}). Для тикетов этого репозитория — «Пробуйте!» с текстом ниже "
           "и подписью (§ 7.3, § 9); TRIAGE → проверяют tick ставит сам, ниже итог:")
     commits = compare(repo, pr["base"]["sha"], head)["commits"]
     for key, texts in tickets(repo, commits).items():
         print(f"--- {key}")
+        if cross_project_ticket(repo, key):
+            print("«Пробуйте!» не сгенерировано: тикет в другом репозитории. Сначала проверь по status/PROJECT, "
+                  "что изменение интегрировано в main проекта тикета; затем сообщение можно разнести вручную.")
+            continue
         for t in texts:
             print(t)
         if not texts and "#" in key:
