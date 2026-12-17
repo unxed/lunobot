@@ -14,3 +14,5 @@
 24-11-2026 04:02:33 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка `complaint/bisect-govulncheck` для https://github.com/unxed/lunobot/issues/349
 
 11-12-2026 23:06:11 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка `lunobot/pr/train-dispatch-fallback` для https://github.com/unxed/lunobot/issues/357
+
+17-12-2026 22:12:30 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка `complaint/sweep-dirty-worktrees` для https://github.com/unxed/lunobot/issues/369, PR https://github.com/unxed/lunobot/pull/370
