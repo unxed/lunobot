@@ -1,5 +1,9 @@
 import io
 import json
+import os
+import subprocess
+import tempfile
+import time
 import unittest
 from contextlib import redirect_stderr
 from types import SimpleNamespace
@@ -144,6 +148,80 @@ class ReferencesTest(unittest.TestCase):
         self.assertFalse([w for w in seen if issubclass(w.category, ResourceWarning)])
         self.assertIn("/tmp/clone-1", text)
         self.assertIn("feature/x", text)
+
+
+class LocalGitWorkTest(unittest.TestCase):
+    def git(self, repo, *args):
+        subprocess.run(["git", "-C", repo, *args], check=True,
+                       capture_output=True, text=True)
+
+    def make_repo(self, root, upstream=True):
+        repo = os.path.join(root, "nested", "repo")
+        os.makedirs(repo)
+        subprocess.run(["git", "init", "-b", "main", repo], check=True,
+                       capture_output=True, text=True)
+        self.git(repo, "config", "user.name", "Test")
+        self.git(repo, "config", "user.email", "test@example.invalid")
+        with open(os.path.join(repo, "tracked.txt"), "w", encoding="utf-8") as f:
+            f.write("base\n")
+        self.git(repo, "add", "tracked.txt")
+        self.git(repo, "commit", "-m", "base")
+        if upstream:
+            bare = os.path.join(root, "remote.git")
+            subprocess.run(["git", "init", "--bare", bare], check=True,
+                           capture_output=True, text=True)
+            self.git(repo, "remote", "add", "origin", bare)
+            self.git(repo, "push", "-u", "origin", "main")
+        os.utime(os.path.dirname(repo), (time.time() - 7 * 3600,) * 2)
+        return os.path.dirname(repo), repo
+
+    def sweep(self, repo):
+        work = "/tmp/lunobot-2/work"
+        with patch.object(sweep, "LOCAL_AGE", sweep.timedelta(0)), \
+                patch.object(sweep.os.path, "isdir", return_value=True), \
+                patch.object(sweep.os, "listdir", side_effect=lambda path: ["nested"]
+                             if path == work else []), \
+                patch.object(sweep.os.path, "getmtime", return_value=time.time() - 7 * 3600), \
+                patch.object(sweep, "git_repositories", return_value=[repo]):
+            return sweep.local(2, set(), False)
+
+    def test_dirty_and_untracked_nested_repo_is_preserved(self):
+        for filename in ("tracked.txt", "untracked.txt"):
+            with self.subTest(filename=filename), tempfile.TemporaryDirectory() as tmp:
+                work, repo = self.make_repo(tmp)
+                with open(os.path.join(repo, filename), "a", encoding="utf-8") as f:
+                    f.write("changed\n")
+                self.assertEqual(self.sweep(repo), 0)
+                self.assertTrue(os.path.isdir(work))
+
+    def test_ahead_commit_is_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work, repo = self.make_repo(tmp)
+            with open(os.path.join(repo, "tracked.txt"), "a", encoding="utf-8") as f:
+                f.write("ahead\n")
+            self.git(repo, "commit", "-am", "ahead")
+            self.assertEqual(self.sweep(repo), 0)
+            self.assertTrue(os.path.isdir(work))
+
+    def test_repository_without_upstream_is_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work, repo = self.make_repo(tmp, upstream=False)
+            self.assertEqual(self.sweep(repo), 0)
+            self.assertTrue(os.path.isdir(work))
+
+    def test_unreadable_git_status_is_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work, repo = self.make_repo(tmp)
+            failed = SimpleNamespace(returncode=1, stdout="", stderr="permission denied")
+            with patch.object(sweep.subprocess, "run", return_value=failed):
+                self.assertEqual(self.sweep(repo), 0)
+            self.assertTrue(os.path.isdir(work))
+
+    def test_clean_nested_repository_with_upstream_is_removable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work, repo = self.make_repo(tmp)
+            self.assertEqual(self.sweep(repo), 1)
+            self.assertTrue(os.path.isdir(work))  # dry run only
 
 
 if __name__ == "__main__":

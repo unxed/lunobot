@@ -120,6 +120,61 @@ def references():
     return "\n".join(text)
 
 
+def git_repositories(path):
+    """Yield every Git worktree nested in path without descending into its .git metadata."""
+    def fail(error):
+        raise error
+
+    for root, dirs, files in os.walk(path, topdown=True, onerror=fail, followlinks=False):
+        if ".git" in dirs or ".git" in files:
+            yield root
+            if ".git" in dirs:
+                dirs.remove(".git")
+
+
+def unpublished_git_work(path):
+    """Return a reason to preserve path, or None when its Git repositories are disposable."""
+    try:
+        repositories = list(git_repositories(path))
+    except OSError:
+        return f"cannot inspect Git repositories in {path}"
+    for repo in repositories:
+        try:
+            status = subprocess.run(
+                ["git", "-C", repo, "status", "--porcelain=v1", "--untracked-files=all"],
+                capture_output=True, text=True)
+        except OSError:
+            return f"git status cannot run in {repo}"
+        if status.returncode:
+            return f"git status failed in {repo}"
+        if status.stdout.strip():
+            return f"working tree is not clean in {repo}"
+
+        try:
+            upstream = subprocess.run(
+                ["git", "-C", repo, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}"],
+                capture_output=True, text=True)
+        except OSError:
+            return f"cannot read upstream in {repo}"
+        if upstream.returncode or not upstream.stdout.strip():
+            return f"no upstream in {repo}"
+
+        try:
+            ahead = subprocess.run(
+                ["git", "-C", repo, "rev-list", "--count", "@{upstream}..HEAD"],
+                capture_output=True, text=True)
+        except OSError:
+            return f"cannot compare with upstream in {repo}"
+        if ahead.returncode:
+            return f"cannot compare with upstream in {repo}"
+        try:
+            if int(ahead.stdout.strip()) > 0:
+                return f"commits ahead of upstream in {repo}"
+        except ValueError:
+            return f"cannot read ahead count in {repo}"
+    return None
+
+
 def local(number, refs, apply):
     now = time.time()
     work = f"/tmp/lunobot-{number}/work"
@@ -129,6 +184,10 @@ def local(number, refs, apply):
             path = os.path.join(work, name)
             age = now - os.path.getmtime(path)
             if age > LOCAL_AGE.total_seconds() and path not in refs and name not in refs:
+                reason = unpublished_git_work(path)
+                if reason:
+                    print(f"local  сохраняю {path}: {reason}")
+                    continue
                 victims.append(path)
     for name in sorted(os.listdir("/tmp")):
         if name.startswith(f"lunobot-{number}-"):
