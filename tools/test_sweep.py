@@ -146,5 +146,28 @@ class ReferencesTest(unittest.TestCase):
         self.assertIn("feature/x", text)
 
 
+class LocalWorkProtectionTest(unittest.TestCase):
+    def check(self, stdout, returncode=0):
+        result = SimpleNamespace(returncode=returncode, stdout=stdout, stderr="")
+        with patch.object(sweep.subprocess, "run", return_value=result):
+            return sweep.git_has_unpublished_work("/tmp/clone")
+
+    def test_modified_and_untracked_files_protect_work_directory(self):
+        self.assertTrue(self.check("# branch.head main\n# branch.upstream origin/main\n"
+                                   "# branch.ab +0 -0\n1 .M N... 100644 100644 100644 a a file\n"))
+
+    def test_unpushed_commits_protect_work_directory(self):
+        self.assertTrue(self.check("# branch.head feature\n# branch.upstream origin/feature\n"
+                                   "# branch.ab +1 -0\n"))
+
+    def test_clean_tracking_clone_is_removable(self):
+        self.assertFalse(self.check("# branch.head main\n# branch.upstream origin/main\n"
+                                    "# branch.ab +0 -3\n"))
+
+    def test_unreadable_or_untracked_branch_is_protected(self):
+        self.assertTrue(self.check("", returncode=1))
+        self.assertTrue(self.check("# branch.head local-only\n"))
+
+
 if __name__ == "__main__":
     unittest.main()

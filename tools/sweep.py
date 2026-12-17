@@ -120,6 +120,39 @@ def references():
     return "\n".join(text)
 
 
+def git_has_unpublished_work(path):
+    """A stale, unreferenced work directory can still contain the only copy of work."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", path, "status", "--porcelain=v2", "--branch", "--untracked-files=all"],
+            capture_output=True, text=True, timeout=15,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return True
+    if result.returncode != 0:
+        return True
+    lines = result.stdout.splitlines()
+    if any(not line.startswith("# ") for line in lines):
+        return True
+    upstream = any(line.startswith("# branch.upstream ") for line in lines)
+    ahead = next((line for line in lines if line.startswith("# branch.ab ")), None)
+    if not upstream or ahead is None:
+        return True
+    return int(ahead.split()[2][1:]) > 0
+
+
+def has_unpublished_git_work(path):
+    """Check every clone below a work directory; never prune a dirty clone."""
+    for dirpath, dirs, files in os.walk(path):
+        if ".git" not in dirs and ".git" not in files:
+            continue
+        if git_has_unpublished_work(dirpath):
+            return True
+        if ".git" in dirs:
+            dirs.remove(".git")
+    return False
+
+
 def local(number, refs, apply):
     now = time.time()
     work = f"/tmp/lunobot-{number}/work"
@@ -129,6 +162,9 @@ def local(number, refs, apply):
             path = os.path.join(work, name)
             age = now - os.path.getmtime(path)
             if age > LOCAL_AGE.total_seconds() and path not in refs and name not in refs:
+                if has_unpublished_git_work(path):
+                    print(f"local  оставил {path}: есть незапушенная работа в git")
+                    continue
                 victims.append(path)
     for name in sorted(os.listdir("/tmp")):
         if name.startswith(f"lunobot-{number}-"):
