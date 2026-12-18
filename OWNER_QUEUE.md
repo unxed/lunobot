@@ -125,8 +125,8 @@ id, адресат и проект не нужны (пишет с телефон
 Проект: sandbox (faststone)
 Поручение: продолжить FastStone-under-Wine workbench из `faststone/HANDOFF.md`: восстановить закреплённый baseline, устранить общий GUI bootstrap blocker, получить проверяемое реальное GUI-окно, затем воспроизводить и проверять указанные Wine/FastStone дефекты и довести portable/patch evidence по условиям handoff.
 Критерий: выполнено условие завершения из `faststone/HANDOFF.md`: проверенные before/after исправления или честная классификация тикетов, E2E viewer matrix для 5.6/актуальной версии (7.5 для #48872), portable one-file и отданные проверенные git-am patches с краткими абзацами по тикетам.
-Состояние: взял в работу — Лунобот-2, 01-12-2026 18:48:57 UTC
-Прогресс 03-12-2026 12:56:54 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): проверены exact-SHA прогоны PR unxed/sandbox#36 и артефакты; результаты и границы probe записаны в status/280.md и issue #280. Требуется независимый review PR #36; GUI assertions всё ещё красные, причина не установлена.
+Состояние: ждёт владельца — runner без DISPLAY/Wine не может продолжить GUI-проверки; PR unxed/sandbox#36 требует независимого review
+Прогресс 18-12-2026 18:52:51 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): проверены доступная среда и актуальный issue #280; DISPLAY, Wine и xvfb-run отсутствуют, а PR unxed/sandbox#36 требует независимого review. Код и проектные файлы не менял; продолжение безопасно припарковано до доступной GUI-среды/review.
 ## account-323
 Заметка владельца: https://github.com/unxed/lunobot/issues/323
 Проект: fix-it-in-wine
@@ -140,7 +140,7 @@ id, адресат и проект не нужны (пишет с телефон
 Поручение: понемногу исследовать Far Manager 3 под Wine по плану тикета, начиная с аудита WineHQ Bugzilla и разделения GUI conhost / Unix-terminal paths; не публиковать в WineHQ Bugzilla.
 Критерий: отдельные атомарные PR в unxed/dllmgr с воспроизводящими тестами и проверенными fixes, затем составной рецепт Far3; каждый шаг отражён в issue #322.
 Состояние: ждёт владельца — GitHub credential returns HTTP 403 on push to unxed/dllmgr despite ADMIN permission; owner notified via https://github.com/unxed/lunobot/issues/322#issuecomment-6701484835 and notify run https://github.com/unxed/lunobot/actions/runs/42332917947
-Прогресс 03-12-2026 12:56:54 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): проверены exact-SHA прогоны PR unxed/sandbox#36 и артефакты; результаты и границы probe записаны в status/280.md и issue #280. Требуется независимый review PR #36; GUI assertions всё ещё красные, причина не установлена.
+Прогресс 18-12-2026 18:52:51 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): проверены доступная среда и актуальный issue #280; DISPLAY, Wine и xvfb-run отсутствуют, а PR unxed/sandbox#36 требует независимого review. Код и проектные файлы не менял; продолжение безопасно припарковано до доступной GUI-среды/review.
 
 --
 
