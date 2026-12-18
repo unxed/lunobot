@@ -377,7 +377,8 @@ def validate(repo, project, line, base):
         problems = [p for p in problems if p[0] != "протух"]
         if not entries and not any(x in line for x in check_dispatch.FINAL):
             problems.append(("формат", 3, "строка не распознана как захват (нужны метка времени, "
-                                          "id «Я Лунобот-N (node …; ПЛАТФОРМА)», «взял» и ключ задачи)"))
+                                          "id «Я Лунобот-N (node …; ПЛАТФОРМА)», «взял» и ключ задачи; "
+                                          "пример: «взял задачу https://github.com/<owner>/<repo>/issues/<N> [land]»)"))
     return problems
 
 
