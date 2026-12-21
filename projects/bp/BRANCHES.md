@@ -19,5 +19,3 @@
 13-12-2026 07:11:17 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка lunobot/pr/bp-218-constref-global-write для https://github.com/unxed/bp/issues/218
 
 14-12-2026 09:12:03 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка `lunobot/pr/bp-218-transitive-field-write` для https://github.com/unxed/bp/issues/218
-
-20-12-2026 18:55:10 Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), ветка `lunobot/pr/bp-218-dynarray-alias` для https://github.com/unxed/bp/issues/218
