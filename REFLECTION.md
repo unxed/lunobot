@@ -1,22 +1,25 @@
 # Рефлексия флота — сводка
 
-Записей: 5; период: 2026-12-22T09:18:11Z … 2026-12-22T09:30:26Z.
-Генерирует `journal.py digest` (Лунобот-1, § 4 п. 6). Правила разбора — модуль round, «Рефлексия».
+Записей: 65; период: 2026-12-22T17:49:43Z … 2026-12-24T18:44:57Z.
+Сводка `journal.py digest`, разбор 24-12-2026.
 
 ## Круги по раннерам и моделям
 
 | раннер | модель | кругов | по сроку | медиана, мин | $ всего | $ медиана | с результатом | вызовов, медиана | контекст макс., тыс., медиана | субагентов |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| lunobot-round-luna-high.sh | openai/gpt-6-luna#high | 12 | 1 | 9 | 0.00 | 0.00 | 0 | — | — | 0 |
 
-## Трения (повторы сверху)
+## Повторы трений
 
-- **idle** — 1× (1 инст.)
-  - 2026-12-22T09:30:26Z Лунобот-2 (node 19d368003c6c048e43dbec70; LNX): No safe eligible code step remained after checking all 18 projects: the available entries were explicitly blocked/deferred, awaiting GUI, or had just been checked for unchanged upstream state.
-- **tool-git-pull** — 1× (1 инст.)
-  - 2026-12-22T09:30:26Z Лунобот-2 (node 19d368003c6c048e43dbec70; LNX): The required pull failed on pre-existing projects/f4/DISPATCH.md changes in the persistent clone (159 commits behind); preserved it and used a clean clone. This repeats the known PR #342 issue; recurrence recorded at https://github.com/unxe
+- `tool-git-pull` — 8: тот же отказ pull на незнакомом локальном состоянии; PR [unxed/lunobot#342](https://github.com/unxed/lunobot/pull/342) уже содержит status-first guard, но ждёт независимого review. Новое воспроизведение круга: [комментарий](https://github.com/unxed/lunobot/pull/342#issuecomment-8043020574); отдельного безопасного исправления не выявлено.
+- `env-opencode` — 3: повторная подготовка чистого клона из-за сохранённых изменений в постоянном клоне; не удалять и не перетирать их.
+- `deadline` — 2; `tool-train.py` — 2; `tool-gh` — 1; `tool-git` — 1.
 
-## Идеи
+## Цена круга
 
-- 2026-12-22T09:30:26Z Лунобот-2 (node 19d368003c6c048e43dbec70; LNX): Keep the existing PR #342 as the fix; independent review is still required, so do not create a duplicate.
+В предыдущем опубликованном REFLECTION.md не было сопоставимых значений для раннера; в этом окне стоимость отражена как $0.00, число вызовов и максимальный контекст недоступны. Рост >20% подтвердить нельзя.
 
-Захватов снято: 2, медиана удержания 2 мин, дольше 2 ч: 0.
+## Идеи и действия
+
+- Повтор `tool-git-pull` не породил нового класса дефекта: сохранить существующий PR #342 и запросить независимый review, не создавать дубликат.
+- Проверены 18 проектов: TRIAGE совпадает с GitHub во всех; `check_try` не нашёл пропущенных «Пробуйте!»; `close_candidates` не нашёл закрываемых тикетов; `check_prs` не нашёл ожидающих человеческих PR.
