@@ -1,6 +1,6 @@
 # Работа unxed/lunobot: обзор за два месяца
 
-**Период:** 2026-10-26—2026-12-26 UTC. **Первичный срез:** 2026-12-26 18:45 UTC (GitHub API); **актуальная перепроверка:** 2026-12-27 18:46 UTC (GitHub API; открытые issues/PR и `statusCheckRollup` всех открытых PR). **Основание:** merged PR list filtered by `merged_at`; open issues and PR lists fetched from GitHub API. Все 30 открытых PR на перепроверке имели только успешные элементы `statusCheckRollup` на показанных `headRefOid`. Это не заменяет проверку branch-protection requirements и независимого review: `reviewDecision` не был установлен для перечисленных PR. Последние комментарии/связанные status-файлы всех issues и точный review-статус каждого PR ещё требуют сверки.
+**Период:** 2026-10-26—2026-12-26 UTC. **Первичный срез:** 2026-12-26 18:45 UTC (GitHub API); **перепроверки:** 2026-12-27 18:46 UTC и 19:07 UTC (GitHub API; открытые issues/PR и `statusCheckRollup` всех открытых PR). **Основание:** merged PR list filtered by `merged_at`; open issues and PR lists fetched from GitHub API. Все 30 открытых PR на перепроверке имели только успешные элементы `statusCheckRollup` на показанных `headRefOid`. Это не заменяет проверку branch-protection requirements и независимого review: `reviewDecision` не был установлен для перечисленных PR. Последние комментарии/связанные status-файлы всех issues и точный review-статус каждого PR ещё требуют сверки.
 
 ## Краткий итог
 
@@ -115,4 +115,4 @@
 
 ## Ограничения точности
 
-GitHub REST list endpoints provide the open/merged inventory but do not establish whether a PR is mergeable or whether every required check is green. This report deliberately does not claim that the listed open items are stale or ready to merge. Those conclusions require per-PR checks/reviews and per-issue comment/status review.
+GitHub list endpoints provide the open/merged inventory but do not establish mergeability or which checks are required. On 2026-12-27 19:07 UTC, all 30 open PRs still had only `SUCCESS` entries in `statusCheckRollup` at their listed head SHAs; `reviewDecision` and `reviews` were empty, and `mergeStateStatus` was `UNKNOWN` for all 30. This confirms neither required-check completeness nor independent approval. Do not infer that any PR is ready to merge. The 26 open issues still need a current last-comment/status review before their blockers or next actions can be called verified.
