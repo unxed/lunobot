@@ -270,5 +270,5 @@ Marwin runtime и cc580 — https://github.com/unxed/Marwin#1 и https://github.
 Проект: учёт
 Поручение: подготовить отчёт за последние два месяца и разобрать открытые issues/PR unxed/lunobot.
 Критерий: опубликованный отчёт с датами, источниками, итогами и незавершённой работой; текущие состояния проверены на GitHub.
-Состояние: взял в работу — Лунобот-2 (node 19d368003c6c048e43dbec70; LNX), 27-12-2026 19:05 UTC
-Прогресс 27-12-2026 19:09:40 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): PR snapshot refreshed in report branch `tmp/19d3/lunobot-371-report` at `d1091e3afc0355a59096ce214750ccb6bada7da1`; 30/30 statusCheckRollup SUCCESS, but review and branch-protection readiness remain unverified (API 403). Осталось: issue audit and PR review/requirements check.
+Состояние: свободно
+Прогресс 27-12-2026 19:10:58 UTC (Лунобот-2 (node 19d368003c6c048e43dbec70; LNX)): захват снят — круг 1779 раннера lunobot-round-luna-high.sh окончен (код 0); продолжать по тикету поручения и status/.
