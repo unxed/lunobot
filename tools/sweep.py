@@ -18,7 +18,7 @@
               lunobot/train/* влитого или закрытого поезда старше 24 ч. Прочие
               ветки (claude/*, человеческие) не трогает — только перечисляет.
   PR        — не закрывает; перечисляет открытые lunobot/urgent/* и lunobot/pr/* без захвата
-              старше 24 ч (их берут по § 5 п. 3).
+              и ссылки в status-файлах, старше 24 ч (их берут по § 5 п. 3).
 
 Пороги больше самого долгого шага, поэтому живую работу другого бота скрипт не заденет, а
 удаление ветки перепроверяет открытые PR и возраст прямо перед удалением.
@@ -275,7 +275,9 @@ def stale_prs(refs, repo_names):
         for p in listed:
             head = p["head"]["ref"]
             upd = datetime.fromisoformat(p["updated_at"].replace("Z", "+00:00"))
+            status_url = f"https://github.com/{repo}/pull/{p['number']}"
             if (head.startswith(OWN_PR) and head not in refs
+                    and status_url not in refs
                     and datetime.now(timezone.utc) - upd > BRANCH_AGE):
                 print(f"pr     {repo}#{p['number']} {head}: без захвата и активности >24 ч — "
                       "это § 5 п. 3, возьми")
