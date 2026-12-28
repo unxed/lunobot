@@ -1644,6 +1644,11 @@ class TicketsCheckTextTest(unittest.TestCase):
     def commits(*messages):
         return [{"commit": {"message": m}, "parents": [{}]} for m in messages]
 
+    def test_cross_project_touch_requires_manual_integration_check(self):
+        self.assertTrue(train.cross_project_ticket("unxed/vtui", "unxed/f4#285"))
+        self.assertFalse(train.cross_project_ticket("unxed/f4", "unxed/f4#285"))
+        self.assertFalse(train.cross_project_ticket("unxed/f4", "ci"))
+
     def test_text_on_same_line_and_next_line_are_both_read(self):
         got = train.tickets("unxed/f4", self.commits(
             "a\n\nTouch: #1\n\nПроверить: откройте CSV, нажмите Alt+S.\n\nLunobot-Instance: x\n",
