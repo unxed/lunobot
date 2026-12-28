@@ -4,6 +4,8 @@
 TRIAGE — кэш GitHub, а не источник истины. Этот гейт ловит именно тот случай,
 когда новый открытый тикет не попал в кэш или строка осталась со старыми
 счётчиком комментариев и updatedAt.
+Проекты могут явно перечислить out-of-scope issues в PROJECT.md; такие номера
+исключаются только из проверки отсутствующих строк TRIAGE.
 
 Использование:
     python3 tools/check_triage.py f4 [--repo unxed/f4]
@@ -204,6 +206,21 @@ def repository(project, explicit):
     return match.group(1)
 
 
+def triage_scope_exclusions(project, repo):
+    """Issue numbers explicitly outside this bot's authorized TRIAGE scope."""
+    passport = ROOT / "projects" / project / "PROJECT.md"
+    exclusions = set()
+    prefix = "- TRIAGE exclusions:"
+    for line in passport.read_text(encoding="utf-8").splitlines():
+        if not line.startswith(prefix):
+            continue
+        urls = re.findall(r"https://github\.com/([\w.-]+/[\w.-]+)/issues/(\d+)", line)
+        if not urls or any(issue_repo != repo for issue_repo, _ in urls):
+            raise RuntimeError(f"неверный формат TRIAGE exclusions в {passport}: {line}")
+        exclusions.update(int(number) for _, number in urls)
+    return exclusions
+
+
 def read_triage(project):
     path = ROOT / "projects" / project / "TRIAGE.md"
     rows = {}
@@ -236,6 +253,7 @@ def main():
     if "--repo" in sys.argv:
         explicit = sys.argv[sys.argv.index("--repo") + 1]
     repo = repository(project, explicit)
+    scope_exclusions = triage_scope_exclusions(project, repo)
     rows, malformed = read_triage(project)
 
     issues_path = f"/repos/{repo}/issues?state=open&per_page=100"
@@ -247,6 +265,10 @@ def main():
 
     open_numbers = set(open_issues)
     recorded_numbers = set(rows)
+    skipped = scope_exclusions & open_numbers - recorded_numbers
+    for number in sorted(skipped):
+        print(f"[вне TRIAGE scope] #{number}: исключён явным правилом в PROJECT.md")
+    open_numbers -= skipped
     for number in sorted(open_numbers - recorded_numbers):
         issue = open_issues[number]
         problems.append(f"пропущен открытый тикет #{number}: {issue['title']}")
