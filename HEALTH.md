@@ -2,4 +2,4 @@
 
 Пишет `janitor.py` (`pulse.py`) по журналам `refs/journal/*`; вручную не править. Тревога — срочная работа § 5 п. 2 для любого бота (модуль round, «Пульс»), снимается сама, когда условие пропало.
 
-- **rounds-failing** — за 6 ч упали 11 из 11 кругов (lunobot-round-luna-high.sh/openai/gpt-6-luna#high: 11): хвосты — в `journal.py digest`, раздел «Неудачные круги»
+- **rounds-failing** — за 6 ч упали 12 из 12 кругов (lunobot-round-luna-high.sh/openai/gpt-6-luna#high: 12): хвосты — в `journal.py digest`, раздел «Неудачные круги»
